@@ -1,0 +1,99 @@
+﻿@model CalculadoraWeb.Models.Calculadora
+
+<h2>Calculadora</h2>
+
+<form method="post" action="/Home/Calcular">
+
+    <input type="hidden" name="operacion" id="operacion" value="suma" />
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <td colspan="4">
+                Número 1:
+                <input type="text" name="Numero1" id="Numero1" value="@Model?.Numero1"
+                       onfocus="campo='Numero1'" pattern="-?[0-9]+(\.[0-9]+)?" required />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                Número 2:
+                <input type="text" name="Numero2" id="Numero2" value="@Model?.Numero2"
+                       onfocus="campo='Numero2'" pattern="-?[0-9]+(\.[0-9]+)?" required />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                Operación elegida: <b><span id="verOperacion">+</span></b>
+            </td>
+        </tr>
+        <tr>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('7')">7</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('8')">8</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('9')">9</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="elegir('division', '÷')">÷</button></td>
+        </tr>
+        <tr>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('4')">4</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('5')">5</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('6')">6</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="elegir('multiplicacion', '×')">×</button></td>
+        </tr>
+        <tr>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('1')">1</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('2')">2</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('3')">3</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="elegir('resta', '-')">-</button></td>
+        </tr>
+        <tr>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('0')">0</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="escribir('.')">.</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="location.href='/Home/AC'">AC</button></td>
+            <td><button type="button" style="width:50px;height:40px" onclick="elegir('suma', '+')">+</button></td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                <button type="submit" style="width:100%;height:40px">Calcular</button>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4">
+                <button type="button" style="width:100%;height:40px" onclick="location.href='/Home/ExportarCsv'">Exportar a CSV</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+@if (ViewBag.Mensaje != null)
+{
+    <p style="color:red">@ViewBag.Mensaje</p>
+}
+
+@if (ViewBag.Resultado != null)
+{
+    <h3>Resultado: @ViewBag.Resultado</h3>
+}
+
+<h3>Historial</h3>
+@if (ViewBag.Historial != null)
+{
+    foreach (var linea in ViewBag.Historial)
+    {
+        <p>@linea</p>
+    }
+}
+
+<script>
+    // aqui guardo en cual campo estoy escribiendo
+    var campo = "Numero1";
+
+    // escribe el numero en el campo seleccionado
+    function escribir(valor) {
+        document.getElementById(campo).value += valor;
+    }
+
+    // guarda la operacion que eligio el usuario
+    function elegir(op, simbolo) {
+        document.getElementById("operacion").value = op;
+        document.getElementById("verOperacion").innerText = simbolo;
+    }
+</script>
